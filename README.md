@@ -1,6 +1,7 @@
 # aws-terraform-foundation
 
 [![terraform-ci](https://github.com/pavantrivedi/aws-terraform-foundation/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/pavantrivedi/aws-terraform-foundation/actions/workflows/terraform-ci.yml)
+![license](https://img.shields.io/badge/license-MIT-blue)
 
 A small, production-style AWS foundation in Terraform: a multi-AZ VPC and a load-balanced web tier in private subnets, built from reusable modules and checked by CI on every change.
 
