@@ -1,6 +1,7 @@
 <img src="docs/assets/header.svg" alt="aws-terraform-foundation" width="100%">
 
 [![terraform-ci](https://github.com/pavantrivedi/aws-terraform-foundation/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/pavantrivedi/aws-terraform-foundation/actions/workflows/terraform-ci.yml)
+[![release](https://img.shields.io/github/v/release/pavantrivedi/aws-terraform-foundation)](https://github.com/pavantrivedi/aws-terraform-foundation/releases)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 A small, production-style AWS foundation in Terraform: a multi-AZ VPC and a load-balanced web tier in private subnets, built from reusable modules and checked by CI on every change.
@@ -83,6 +84,12 @@ The Checkov job runs in report-only mode (`soft_fail: true`) because of the item
 - [ ] Remote state bootstrap module
 - [ ] GitHub OIDC role so CI can run `terraform plan` on pull requests without long-lived keys
 - [ ] EKS module and a GitOps (Argo CD) layer on top of this network
+
+## Contributing
+
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) lists the checks to run
+locally, [SECURITY.md](SECURITY.md) explains how to report a vulnerability privately, and
+[CHANGELOG.md](CHANGELOG.md) records what changed in each release.
 
 ## License
 
