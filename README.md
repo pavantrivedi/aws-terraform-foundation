@@ -1,5 +1,3 @@
-# aws-terraform-foundation
-
 <img src="docs/assets/header.svg" alt="aws-terraform-foundation" width="100%">
 
 [![terraform-ci](https://github.com/pavantrivedi/aws-terraform-foundation/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/pavantrivedi/aws-terraform-foundation/actions/workflows/terraform-ci.yml)
