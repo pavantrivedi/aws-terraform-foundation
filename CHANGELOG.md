@@ -6,6 +6,7 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+- Upgraded to the AWS provider 6 (`~> 6.75`) in the root module and both modules.
 - CI workflow renamed to `ci`, consistent with the other repositories.
 - Header image and project files: CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, issue and pull request templates, CODEOWNERS, Dependabot.
 
