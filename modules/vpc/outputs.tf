@@ -17,3 +17,8 @@ output "private_subnet_ids" {
   description = "IDs of the private subnets."
   value       = aws_subnet.private[*].id
 }
+
+output "flow_log_group_name" {
+  description = "CloudWatch Logs group that receives the VPC flow logs."
+  value       = aws_cloudwatch_log_group.flow_logs.name
+}

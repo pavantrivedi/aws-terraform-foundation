@@ -8,15 +8,18 @@ terraform {
     }
   }
 
-  # Remote state: uncomment and fill in once you have an S3 bucket with a
-  # DynamoDB lock table (or use `use_lockfile = true` on recent Terraform).
+  # State is LOCAL in this example: terraform.tfstate is written to this
+  # directory, with no locking and no shared copy. For anything shared, use the
+  # S3 backend below. use_lockfile locks with an S3 conditional write (Terraform
+  # 1.10 or later), so no DynamoDB table is needed. The bucket should have
+  # versioning on, public access blocked, and SSE-KMS.
   #
   # backend "s3" {
-  #   bucket         = "<your-state-bucket>"
-  #   key            = "aws-terraform-foundation/dev/terraform.tfstate"
-  #   region         = "ap-south-1"
-  #   dynamodb_table = "<your-lock-table>"
-  #   encrypt        = true
+  #   bucket       = "<your-state-bucket>"
+  #   key          = "aws-terraform-foundation/dev/terraform.tfstate"
+  #   region       = "ap-south-1"
+  #   encrypt      = true
+  #   use_lockfile = true
   # }
 }
 
@@ -29,6 +32,7 @@ provider "aws" {
 }
 
 data "aws_availability_zones" "available" {
+  #checkov:skip=CKV_AWS_394:Only the first two zones are used (slice below, names come back sorted), so a newly added zone does not change the selection
   state = "available"
 }
 
@@ -63,5 +67,10 @@ module "web" {
   public_subnet_ids  = module.vpc.public_subnet_ids
   private_subnet_ids = module.vpc.private_subnet_ids
   instance_type      = var.instance_type
+  min_size           = 2
+  max_size           = 4
+  desired_capacity   = 2
+  cpu_target_percent = var.cpu_target_percent
+  certificate_arn    = var.certificate_arn
   tags               = local.tags
 }
